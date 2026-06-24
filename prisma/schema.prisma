@@ -1,0 +1,15 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma/client" // Isolated client generation path
+}
+
+datasource db {
+  provider = "mongodb"
+}
+
+// Example MongoDB Model Map
+model User {
+  id    String  @id @default(auto()) @map("_id") @db.ObjectId
+  email String  @unique
+  name  String?
+}
